@@ -1,0 +1,519 @@
+/* ======================================================
+   WaveLink — App Layout & Component Styles (Framer Motion Docs Style)
+   ====================================================== */
+
+/* ---------- App Container ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--accent-primary);
+  color: var(--bg-deepest);
+  position: relative;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+/* ASCII-like pattern in header */
+.header::before {
+  content: '/ / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = = / / / \\ \\ \\ + + + - - - = = =';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: rgba(0, 0, 0, 0.1);
+  white-space: pre-wrap;
+  word-break: break-all;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.header__logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--bg-deepest);
+  letter-spacing: -0.05em;
+  display: flex;
+  align-items: center;
+}
+
+.header__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.header__subtitle {
+  font-size: 0.75rem;
+  color: var(--bg-deepest);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.header__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--bg-deepest);
+  text-transform: uppercase;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.header__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--bg-deepest);
+  opacity: 0.5;
+}
+
+.header__status-dot--active {
+  opacity: 1;
+  background: var(--bg-deepest);
+}
+
+/* ---------- Role Selection Screen ---------- */
+.role-select {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.role-select__heading {
+  margin-bottom: 3rem;
+}
+
+.role-select__heading h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.role-select__heading p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.role-select__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+}
+
+.role-card {
+  padding: 2.5rem 2rem;
+  background: var(--bg-deepest);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* Add a yellow number accent like the screenshot */
+.role-card::before {
+  content: '01';
+  position: absolute;
+  top: 2rem;
+  left: -2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.role-card--rx::before {
+  content: '02';
+}
+
+.role-card:last-child {
+  border-right: none;
+}
+
+.role-card:hover {
+  background: var(--bg-elevated);
+}
+
+.role-card:hover::after {
+  content: '→';
+  position: absolute;
+  right: 2rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.role-card__icon {
+  font-size: 2.5rem;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-deep);
+}
+
+.role-card-content {
+  flex: 1;
+}
+
+.role-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+
+.role-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ---------- Main Content Area ---------- */
+.main-content {
+  flex: 1;
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---------- Signal Pipeline ---------- */
+.signal-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.pipeline-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pipeline-stage--active {
+  color: var(--text-primary);
+}
+
+.pipeline-arrow {
+  color: var(--border-medium);
+  font-size: 0.9rem;
+}
+
+.pipeline-arrow--active {
+  color: var(--text-secondary);
+}
+
+/* ---------- Dashboard Grid ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.dashboard--single {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Visualizer Card ---------- */
+.viz-card {
+  background: var(--bg-deepest);
+  border: 1px solid var(--border-subtle);
+}
+
+.viz-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.viz-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.viz-card__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+}
+
+.viz-card__badge {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.viz-card__canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: var(--bg-deep);
+}
+
+.viz-card__canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Controls Panel ---------- */
+.controls-panel {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2rem;
+}
+
+.controls-panel__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.control-item__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.control-item__value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Minimalist slider */
+.control-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: var(--border-medium);
+  outline: none;
+  cursor: pointer;
+}
+
+.control-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--text-primary);
+  cursor: pointer;
+}
+
+.control-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--text-primary);
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Action Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn:hover {
+  background: var(--border-medium);
+}
+
+.btn--primary {
+  background: var(--accent-primary);
+  color: var(--bg-deepest);
+  border-color: var(--accent-primary);
+}
+
+.btn--primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn--danger {
+  background: transparent;
+  color: #ff4444;
+  border-color: var(--border-medium);
+}
+
+.btn--danger:hover {
+  background: #ff4444;
+  color: #ffffff;
+  border-color: #ff4444;
+}
+
+.btn--outline {
+  background: transparent;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Status / Connection Bar ---------- */
+.connection-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.connection-bar__indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.connection-bar__dot {
+  width: 8px;
+  height: 8px;
+}
+
+.connection-bar__dot--connected {
+  background: var(--accent-primary);
+}
+
+.connection-bar__dot--disconnected {
+  background: #ff4444;
+}
+
+.connection-bar__dot--waiting {
+  background: var(--border-medium);
+}
+
+.connection-bar__stats {
+  margin-left: auto;
+  display: flex;
+  gap: 2rem;
+}
+
+.connection-bar__stats strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ---------- Back Button ---------- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 2rem;
+  transition: color var(--transition-fast);
+}
+
+.back-btn:hover {
+  color: var(--text-primary);
+}

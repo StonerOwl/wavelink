@@ -1,0 +1,6 @@
+@echo off
+echo Starting WaveLink Server...
+start cmd /k "npm run server"
+
+echo Starting WaveLink Frontend...
+start cmd /k "npm run dev"
